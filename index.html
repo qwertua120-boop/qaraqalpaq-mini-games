@@ -89,7 +89,7 @@ function dominoState(){return activeRoom?.game_state?.players?JSON.parse(JSON.st
 function tileText(t){return t[0]+' | '+t[1]}
 function canDomino(t,s){return !s.chain.length||t.includes(s.left)||t.includes(s.right)}
 function renderDomino(){
- const area=document.getElementById('dominoArea');if(!activeRoom||activeRoom.game!=='domino'||activeRoom.status!=='playing'){area.classList.add('hide');return}area.classList.remove('hide');
+ const area=document.getElementById('dominoArea');if(!activeRoom||activeRoom.game!=='domino'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}area.classList.remove('hide');
  const s=dominoState(),i=activeRoom.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.players[activeRoom.turn_index]?.id===profileId;
  if(!s){document.getElementById('dominoStatus').textContent=myTurn?'Tarqatishni boshlang.':'Birinchi o‘yinchi tarqatishini kuting.';document.getElementById('dominoChain').textContent='Domino zanjiri hali bo‘sh.';document.getElementById('dominoHand').innerHTML='';return}
  document.getElementById('dominoStatus').textContent=s.players.map((p,n)=>p.name+': '+p.hand.length+' ta').join(' · ')+' | Qolgan: '+s.pile.length;
@@ -118,7 +118,7 @@ function newLudoState(){return {players:activeRoom.players.map((p,i)=>({id:p.id,
 function ludoState(){return activeRoom?.game_state?.players?JSON.parse(JSON.stringify(activeRoom.game_state)):newLudoState()}
 function ludoValid(s,i,d){const pos=s.players[i].pawns;return pos.map((p,k)=>({p,k})).filter(x=>x.p<0?d===6:x.p+d<=57).map(x=>x.k)}
 function renderLudo(){
- const area=document.getElementById('ludoArea');if(!activeRoom||activeRoom.game!=='ludo'||activeRoom.status!=='playing'){area.classList.add('hide');return}
+ const area=document.getElementById('ludoArea');if(!activeRoom||activeRoom.game!=='ludo'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}
  area.classList.remove('hide');const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.players[activeRoom.turn_index]?.id===profileId;
  document.getElementById('ludoPlayers').innerHTML=s.players.map(p=>'<div class="row"><b style="color:'+ludoColors[p.color]+'">● '+p.name+'</b><span>'+p.pawns.filter(x=>x===57).length+'/4 finish</span></div>').join('');
  document.getElementById('ludoDice').textContent='🎲 Zar: '+(s.dice||'—');
@@ -155,7 +155,7 @@ function checkerMoves(state,r,c,onlyCaptures=false){
 function allCheckerCaptures(state,color){const a=[];state.board.forEach((row,r)=>row.forEach((p,c)=>{if(p&&p[0]===color)a.push(...checkerMoves(state,r,c,true).map(m=>({...m,from:{r,c}})))}));return a}
 function renderCheckers(){
  const area=document.getElementById('checkersArea'),board=document.getElementById('checkersBoard');
- if(!activeRoom||activeRoom.game!=='checkers'||activeRoom.status!=='playing'){area.classList.add('hide');return}
+ if(!activeRoom||activeRoom.game!=='checkers'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}
  area.classList.remove('hide');
  let state=activeRoom.game_state?.board?activeRoom.game_state:newCheckerState();
  const side=checkerSide(),captures=allCheckerCaptures(state,side);board.innerHTML='';
@@ -182,7 +182,7 @@ const chessGlyph={'wK':'♔','wQ':'♕','wR':'♖','wB':'♗','wN':'♘','wP':'�
 function chessSide(){return activeRoom?.players?.findIndex(p=>p.id===profileId)===0?'w':'b'}
 function renderChess(){
  const area=document.getElementById('chessArea'), board=document.getElementById('chessBoard');
- if(!activeRoom||activeRoom.game!=='chess'||activeRoom.status!=='playing'){area.classList.add('hide');return}
+ if(!activeRoom||activeRoom.game!=='chess'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}
  area.classList.remove('hide');
  if(!window.Chess){document.getElementById('chessNote').textContent='Shaxmat moduli yuklanmadi. Sahifani yangilang.';return}
  if(!chessGame)chessGame=new Chess();
@@ -207,7 +207,7 @@ async function tapChessSquare(sq){
   const move=chessGame.move({from:chessSelected,to:sq,promotion:'q'});
   chessSelected=null;
   if(!move){if(piece&&piece.color===side)chessSelected=sq;renderChess();return}
-  const state={fen:chessGame.fen(),san:move.san,from:move.from,to:move.to};
+  const state={fen:chessGame.fen(),san:move.san,from:move.from,to:move.to};if(chessGame.game_over())state.winner=chessGame.in_checkmate()?(chessGame.turn()==='w'?'Qora g‘alaba qildi':'Oq g‘alaba qildi'):'Durrang';
   const result=await supabaseClient.rpc('submit_game_move',{p_code:activeRoom.code,p_player_id:profileId,p_move:state});
   if(result.error){chessGame.undo();alert('Yurish yuborilmadi: '+result.error.message)}
   const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();
@@ -222,7 +222,7 @@ function showLiveRoom(room){
 }
 function renderLiveRoom(r){
  if(!r)return;activeRoom=r;
- document.getElementById('liveStatus').textContent=r.status==='playing'?'O‘yin boshlandi!':'Raqib kutilmoqda...';
+ document.getElementById('liveStatus').textContent=r.status==='finished'?'🏆 O‘yin tugadi: '+(r.game_state?.winner||'yakunlandi'):r.status==='playing'?'O‘yin boshlandi!':'Raqib kutilmoqda...';
  document.getElementById('livePlayers').textContent='O‘yinchilar: '+(r.players||[]).map(p=>p.name).join(', ');
  const who=r.players?.[r.turn_index]?.id;
  document.getElementById('liveTurn').textContent=r.status==='playing'?(who===profileId?'Sizning navbatingiz':'Raqib navbati'):'Xona to‘lishi kutilmoqda';
