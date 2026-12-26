@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uz">
+<html lang="kaa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -20,30 +20,30 @@ h1{font-size:29px;margin:15px 0 4px}p.sub{color:var(--muted);margin:0 0 18px}.he
  <header class="top"><div class="brand"><div class="logo">🎮</div><span>Qaraqalpaq Mini Games</span></div><div class="wallet">💎 <span id="diamonds">0</span></div></header>
  <main>
   <section id="home" class="page active">
-   <h1 id="welcome">O‘yinlar olamiga xush kelibsiz!</h1><p class="sub" id="subtitle">Do‘stlaringiz bilan haqiqiy onlayn bellashing.</p>
-   <div class="hero"><h2 id="onlineTitle">🌐 Onlayn o‘ynash</h2><p id="onlineText">O‘yin tanlang va do‘stlaringizni taklif qiling.</p><button class="btn full" onclick="showPage('games')" id="chooseGame">O‘yin tanlash</button></div>
+   <h1 id="welcome">Oyınlar dúnyasına xosh keldińiz!</h1><p class="sub" id="subtitle">Doslarıńız benen onlayn oyın oynañ.</p>
+   <div class="hero"><h2 id="onlineTitle">🌐 Onlayn oynaw</h2><p id="onlineText">Oyındı tańlań hám tosınnan tańlanǵan qarsılas penen jup bolıń.</p><button class="btn full" onclick="showPage('games')" id="chooseGame">Oyındı tańlaw</button></div>
    <div class="grid">
     <button class="game" onclick="openGame('chess')"><span class="emoji">♟️</span><b id="chess">Shaxmat</b><small>1 × 1</small></button>
     <button class="game" onclick="openGame('checkers')"><span class="emoji">⚫</span><b id="checkers">Shashka</b><small>1 × 1</small></button>
     <button class="game" onclick="openGame('ludo')"><span class="emoji">🎲</span><b id="ludo">Ludo</b><small>2 players</small></button>
     <button class="game" onclick="openGame('domino')"><span class="emoji">🁣</span><b id="domino">Domino</b><small>2 players</small></button>
    </div>
-   <div class="section"><h3 id="openRooms">Ochiq xonalar</h3><span class="pill">ONLINE</span></div>
+   <div class="section"><h3 id="openRooms">Ashıq xanalar</h3><span class="pill">ONLINE</span></div>
    <div id="roomsList"></div>
   </section>
-  <section id="games" class="page"><h1 id="gamesTitle">O‘yinlar</h1><p class="sub" id="gamesSub">O‘ynash uchun o‘yinni tanlang.</p><div class="grid">
+  <section id="games" class="page"><h1 id="gamesTitle">Oyınlar</h1><p class="sub" id="gamesSub">Oynaw ushın oyındı tańlań.</p><div class="grid">
    <button class="game" onclick="openGame('chess')"><span class="emoji">♟️</span><b>Shaxmat</b><small>Do‘st bilan yoki xona orqali</small></button>
    <button class="game" onclick="openGame('checkers')"><span class="emoji">⚫</span><b>Shashka</b><small>Do‘st bilan yoki xona orqali</small></button>
    <button class="game" onclick="openGame('ludo')"><span class="emoji">🎲</span><b>Ludo</b><small>2 o‘yinchi</small></button>
    <button class="game" onclick="openGame('domino')"><span class="emoji">🁣</span><b>Domino</b><small>2 o‘yinchi</small></button>
   </div></section>
-  <section id="friends" class="page"><h1 id="friendsTitle">Do‘stlar</h1><p class="sub" id="friendsSub">8 xonali ID orqali do‘st toping.</p><div class="profilebox"><b id="addFriend">Do‘st qo‘shish</b><input class="field" id="friendId" inputmode="numeric" maxlength="8" placeholder="Masalan: 10245873"><button class="btn full" onclick="addFriend()" id="sendRequest">So‘rov yuborish</button><p class="muted" id="friendMsg"></p></div><div class="section"><h3 id="myFriends">Mening do‘stlarim</h3></div><p class="muted" id="friendsEmpty">Hozircha do‘stlar yo‘q.</p></section>
-  <section id="profile" class="page"><h1 id="profileTitle">Profil</h1><div class="profilebox"><div style="font-size:22px">👤 <b id="playerName">Player</b></div><p class="muted">ID: <b id="playerId">—</b></p><span class="pill">FREE MEMBER</span><div class="stats"><div class="stat"><strong>0</strong><span id="gamesPlayed">O‘yinlar</span></div><div class="stat"><strong>0</strong><span id="wins">G‘alabalar</span></div><div class="stat"><strong>0%</strong><span id="winRate">G‘alaba foizi</span></div><div class="stat"><strong>0</strong><span id="streak">Eng yaxshi seriya</span></div></div></div><div class="section"><h3 id="settings">Sozlamalar</h3></div><div class="row"><div class="lang">🌍 <b id="languageLabel">Til</b></div><select class="field" style="width:auto;margin:0" id="language" onchange="setLanguage(this.value)"><option value="uz">🇺🇿 O‘zbekcha</option><option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option><option value="kk">🇰🇿 Қазақша</option><option value="kaa">🏴 Qaraqalpaqsha</option></select></div><div class="row"><div><b>👑 VIP — 30 kun</b><div class="muted">50 💎</div></div><button class="btn secondary" onclick="alert('VIP xaridi server va to‘lov tekshiruvi ulangach ishlaydi.')">Ko‘rish</button></div></section>
-  <section id="menu" class="page"><h1 id="menuTitle">Menyu</h1><div class="row">🛍 <b id="shop">Do‘konlar</b><span class="muted">→</span></div><div class="row">🏆 <b id="rating">Reyting</b><span class="muted">→</span></div><div class="row">🎯 <b id="tasks">Topshiriqlar</b><span class="pill">5 💎</span></div><div class="row">👥 <b id="friendsMenu">Mening do‘stlarim</b><span class="muted">→</span></div><div class="row">👑 <b>VIP</b><span class="muted">50 💎 / 30 kun</span></div></section>
-  <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Orqaga</button><h1 id="gameName">O‘yin</h1><p class="sub">Haqiqiy o‘yinchilar bilan o‘ynash uchun tasodifiy raqib toping yoki xona yarating.</p><button class="btn full" onclick="createRoom()">Xona yaratish</button><button id="randomMatchBtn" class="btn full" style="margin-top:10px;background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="findRandomOpponent()">🎲 Tasodifiy raqib bilan o‘ynash</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Do‘stni taklif qilish</button>
-  <div class="profilebox" style="margin-top:14px"><b>🎟 Xona kodiga kirish</b><input class="field" id="roomCodeInput" maxlength="8" placeholder="8 xonali kod"><button class="btn secondary full" onclick="joinRoom(document.getElementById('roomCodeInput').value)">Xonaga kirish</button></div>
-  <div id="liveGame" class="profilebox hide" style="margin-top:14px"><h3>Jonli o‘yin</h3><p class="muted">Xona: <b id="liveCode"></b> <button class="btn secondary" style="padding:6px 10px;font-size:12px" onclick="copyRoomCode()">Kod nusxalash</button></p><p id="liveStatus">Raqib kutilmoqda...</p><div id="livePlayers"></div><div id="liveTurn" class="pill">Navbat aniqlanmoqda</div><div id="chessArea" class="hide"><div id="chessBoard" class="board"></div><p class="boardnote" id="chessNote">Katakni tanlab yurish qiling.</p></div><div id="checkersArea" class="hide"><div id="checkersBoard" class="board"></div><p class="boardnote" id="checkersNote">Donani tanlang, keyin boradigan katakni bosing.</p></div><div id="ludoArea" class="hide"><div id="ludoPlayers"></div><div id="ludoBoard" class="ludo-board"></div><div class="row"><b id="ludoDice">🎲 Zar: —</b><button class="btn" id="ludoRoll" onclick="rollLudo()">Zar tashlash</button></div><p class="boardnote" id="ludoNote">Navbatingizni kuting.</p><div id="ludoTokens" class="grid"></div></div><div id="dominoArea" class="hide"><div id="dominoStatus" class="boardnote"></div><div id="dominoChain" class="row" style="flex-wrap:wrap;justify-content:center"></div><div id="dominoHand" class="grid"></div><div class="row"><button class="btn secondary" onclick="drawDomino()">Tosh olish / navbat</button><button class="btn" onclick="startDomino()">Tarqatish</button></div></div><div id="liveMoves" style="max-height:180px;overflow:auto;margin:12px 0"></div><div id="genericMoveControls" class="hide"><input id="moveInput" class="field" maxlength="120" placeholder="Yurishingizni yozing"><button class="btn full" onclick="sendMove()">Yurishni yuborish</button></div></div>
-  <div class="section"><h3>Do‘kon</h3></div><div class="shopcard">🎨 Skinlar: Oddiy · Epik · Afsonaviy<br><span class="price">💎 Olmos bilan</span></div></section>
+  <section id="friends" class="page"><h1 id="friendsTitle">Doslar</h1><p class="sub" id="friendsSub">8 sanlı ID arqalı dos tabıń.</p><div class="profilebox"><b id="addFriend">Dos qosıw</b><input class="field" id="friendId" inputmode="numeric" maxlength="8" placeholder="Mısalı: 10245873"><button class="btn full" onclick="addFriend()" id="sendRequest">Soraw jiberiw</button><p class="muted" id="friendMsg"></p></div><div class="section"><h3 id="myFriends">Meniń doslarım</h3></div><p class="muted" id="friendsEmpty">Házirinshe doslarıńız joq.</p></section>
+  <section id="profile" class="page"><h1 id="profileTitle">Profil</h1><div class="profilebox"><div style="font-size:22px">👤 <b id="playerName">Player</b></div><p class="muted">ID: <b id="playerId">—</b></p><span class="pill">FREE MEMBER</span><div class="stats"><div class="stat"><strong>0</strong><span id="gamesPlayed">Oyınlar</span></div><div class="stat"><strong>0</strong><span id="wins">Jeńisler</span></div><div class="stat"><strong>0%</strong><span id="winRate">Jeńis kórsetkishi</span></div><div class="stat"><strong>0</strong><span id="streak">Eń jaqsı izbe-izlik</span></div></div></div><div class="section"><h3 id="settings">Sazlawlar</h3></div><div class="row"><div class="lang">🌍 <b id="languageLabel">Til</b></div><select class="field" style="width:auto;margin:0" id="language" onchange="setLanguage(this.value)"><option value="kaa">🏴 Qaraqalpaqsha</option></select></div><div class="row"><div><b>👑 VIP — 30 kun</b><div class="muted">50 💎</div></div><button class="btn secondary" onclick="alert('VIP satıp alıw server hám tólem tekseriwine jalǵanǵannan keyin isleydu.')">Kóriw</button></div></section>
+  <section id="menu" class="page"><h1 id="menuTitle">Menyu</h1><div class="row">🛍 <b id="shop">Dúkanlar</b><span class="muted">→</span></div><div class="row">🏆 <b id="rating">Reyting</b><span class="muted">→</span></div><div class="row">🎯 <b id="tasks">Tapsırmalar</b><span class="pill">5 💎</span></div><div class="row">👥 <b id="friendsMenu">Meniń doslarım</b><span class="muted">→</span></div><div class="row">👑 <b>VIP</b><span class="muted">50 💎 / 30 kun</span></div></section>
+  <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Artqa</button><h1 id="gameName">Oyın</h1><p class="sub">Basqa oyınshılar menen oynaw ushın tosınnan qarsılas tabıń yamasa xana ashıń.</p><button class="btn full" onclick="createRoom()">Xana ashıw</button><button id="randomMatchBtn" class="btn full" style="margin-top:10px;background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="findRandomOpponent()">🎲 Tosınnan qarsılas penen oynaw</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Dosıńızdı shaqırıw</button>
+  <div class="profilebox" style="margin-top:14px"><b>🎟 Xana kodı menen kiriw</b><input class="field" id="roomCodeInput" maxlength="8" placeholder="8 sanlı kod"><button class="btn secondary full" onclick="joinRoom(document.getElementById('roomCodeInput').value)">Xanaǵa kiriw</button></div>
+  <div id="liveGame" class="profilebox hide" style="margin-top:14px"><h3>Jánli oyın</h3><p class="muted">Xona: <b id="liveCode"></b> <button class="btn secondary" style="padding:6px 10px;font-size:12px" onclick="copyRoomCode()">Kodtı kóshiriw</button></p><p id="liveStatus">Qarsılas kútilmekte...</p><div id="livePlayers"></div><div id="liveTurn" class="pill">Gezek anıqlanbaqta</div><div id="chessArea" class="hide"><div id="chessBoard" class="board"></div><p class="boardnote" id="chessNote">Katakni tanlab yurish qiling.</p></div><div id="checkersArea" class="hide"><div id="checkersBoard" class="board"></div><p class="boardnote" id="checkersNote">Tashtı tańlań, keyin boradigan katakni bosing.</p></div><div id="ludoArea" class="hide"><div id="ludoPlayers"></div><div id="ludoBoard" class="ludo-board"></div><div class="row"><b id="ludoDice">🎲 Zar: —</b><button class="btn" id="ludoRoll" onclick="rollLudo()">Zar taslaw</button></div><p class="boardnote" id="ludoNote">Navbatingizni kuting.</p><div id="ludoTokens" class="grid"></div></div><div id="dominoArea" class="hide"><div id="dominoStatus" class="boardnote"></div><div id="dominoChain" class="row" style="flex-wrap:wrap;justify-content:center"></div><div id="dominoHand" class="grid"></div><div class="row"><button class="btn secondary" onclick="drawDomino()">Tosh olish / navbat</button><button class="btn" onclick="startDomino()">Tarqatish</button></div></div><div id="liveMoves" style="max-height:180px;overflow:auto;margin:12px 0"></div><div id="genericMoveControls" class="hide"><input id="moveInput" class="field" maxlength="120" placeholder="Yurishingizni yozing"><button class="btn full" onclick="sendMove()">Yurishni yuborish</button></div></div>
+  <div class="section"><h3>Dúkan</h3></div><div class="shopcard">🎨 Kórinisler: Ápiwayı · Epik · Legendalıq<br><span class="price">💎 Almaz benen</span></div></section>
  </main>
 </div>
 <nav class="tabs"><button class="tab active" onclick="showPage('profile')" id="tabProfile">👤<br>Profil</button><button class="tab" onclick="showPage('home')" id="tabPlay">🎲<br>O‘ynash</button><button class="tab" onclick="showPage('menu')" id="tabMenu">☰<br>Menyu</button></nav>
@@ -78,7 +78,7 @@ async function authenticateTelegramPlayer(){
  return true;
 }
 async function gameApi(action,payload={}){
- if(!telegramProfileReady){const ok=await authenticateTelegramPlayer();if(!ok)return {error:{message:'Telegram xavfsiz ulanishi sozlanmagan.'}}}
+ if(!telegramProfileReady){const ok=await authenticateTelegramPlayer();if(!ok)return {error:{message:'Telegram menen qáwipsiz baylanıs sazlanbaǵan.'}}}
  return await supabaseClient.functions.invoke('telegram-game-api',{body:{action,initData:tg.initData,...payload}});
 }
 const names={chess:{uz:'Shaxmat',ru:'Шахматы',en:'Chess',kk:'Шахмат',kaa:'Шахмат'},checkers:{uz:'Shashka',ru:'Шашки',en:'Checkers',kk:'Дойбы',kaa:'Шашка'},ludo:{uz:'Ludo',ru:'Лудо',en:'Ludo',kk:'Лудо',kaa:'Ludo'},domino:{uz:'Domino',ru:'Домино',en:'Dominoes',kk:'Домино',kaa:'Домино'}};
@@ -87,9 +87,9 @@ uz:{welcome:'O‘yinlar olamiga xush kelibsiz!',subtitle:'Do‘stlaringiz bilan 
 ru:{welcome:'Добро пожаловать в мир игр!',subtitle:'Играйте онлайн с настоящими друзьями.',onlineTitle:'🌐 Играть онлайн',onlineText:'Выберите игру и автоматически найдите случайного соперника.',chooseGame:'Выбрать игру',openRooms:'Открытые комнаты',gamesTitle:'Игры',gamesSub:'Выберите игру.',friendsTitle:'Друзья',friendsSub:'Найдите друга по 8-значному ID.',addFriend:'Добавить друга',sendRequest:'Отправить запрос',myFriends:'Мои друзья',friendsEmpty:'Пока нет друзей.',profileTitle:'Профиль',gamesPlayed:'Игры',wins:'Победы',winRate:'Процент побед',streak:'Лучшая серия',settings:'Настройки',languageLabel:'Язык',menuTitle:'Меню',shop:'Магазины',rating:'Рейтинг',tasks:'Задания',friendsMenu:'Мои друзья',tabProfile:'👤<br>Профиль',tabPlay:'🎲<br>Играть',tabMenu:'☰<br>Меню'},
 en:{welcome:'Welcome to the world of games!',subtitle:'Play online with real people.',onlineTitle:'🌐 Play online',onlineText:'Choose a game and get automatically matched with a random opponent.',chooseGame:'Choose a game',openRooms:'Open rooms',gamesTitle:'Games',gamesSub:'Choose a game to play.',friendsTitle:'Friends',friendsSub:'Find a friend using an 8-digit ID.',addFriend:'Add a friend',sendRequest:'Send request',myFriends:'My friends',friendsEmpty:'No friends yet.',profileTitle:'Profile',gamesPlayed:'Games',wins:'Wins',winRate:'Win rate',streak:'Best streak',settings:'Settings',languageLabel:'Language',menuTitle:'Menu',shop:'Shops',rating:'Leaderboard',tasks:'Tasks',friendsMenu:'My friends',tabProfile:'👤<br>Profile',tabPlay:'🎲<br>Play',tabMenu:'☰<br>Menu'},
 kk:{welcome:'Ойындар әлеміне қош келдіңіз!',subtitle:'Достарыңызбен онлайн ойнаңыз.',onlineTitle:'🌐 Онлайн ойнау',onlineText:'Ойынды таңдап, кездейсоқ қарсыласпен автоматты түрде жұптасыңыз.',chooseGame:'Ойынды таңдау',openRooms:'Ашық бөлмелер',gamesTitle:'Ойындар',gamesSub:'Ойынды таңдаңыз.',friendsTitle:'Достар',friendsSub:'8 таңбалы ID арқылы дос табыңыз.',addFriend:'Дос қосу',sendRequest:'Сұрау жіберу',myFriends:'Достарым',friendsEmpty:'Әзірге достар жоқ.',profileTitle:'Профиль',gamesPlayed:'Ойындар',wins:'Жеңістер',winRate:'Жеңіс пайызы',streak:'Үздік серия',settings:'Баптаулар',languageLabel:'Тіл',menuTitle:'Мәзір',shop:'Дүкендер',rating:'Рейтинг',tasks:'Тапсырмалар',friendsMenu:'Достарым',tabProfile:'👤<br>Профиль',tabPlay:'🎲<br>Ойнау',tabMenu:'☰<br>Мәзір'},
-kaa:{welcome:'Oyınlar dúnyasına xosh keldińiz!',subtitle:'Doslarıńız benen haqıyqıy onlayn oynañ.',onlineTitle:'🌐 Onlayn oynaw',onlineText:'Oyındı tańlań hám tosınnan raqıp penen avtomat túrde jup bolıń.',chooseGame:'Oyındı tańlaw',openRooms:'Ashıq xanalar',gamesTitle:'Oyınlar',gamesSub:'Oyın tańlań.',friendsTitle:'Doslar',friendsSub:'8 sanlı ID arqalı dos tabıń.',addFriend:'Dos qosıw',sendRequest:'Soraw jiberiw',myFriends:'Meniń doslarım',friendsEmpty:'Házir doslar joq.',profileTitle:'Profil',gamesPlayed:'Oyınlar',wins:'Jeńisler',winRate:'Jeńis payızı',streak:'Eń jaqsı izbe-izlik',settings:'Sazlawlar',languageLabel:'Til',menuTitle:'Menyu',shop:'Dúkanlar',rating:'Reyting',tasks:'Tapsırmalar',friendsMenu:'Meniń doslarım',tabProfile:'👤<br>Profil',tabPlay:'🎲<br>Oynaw',tabMenu:'☰<br>Menyu'}
+kaa:{welcome:'Oyınlar dúnyasına xosh keldińiz!',subtitle:'Doslarıńız benen onlayn oyın oynawdan lázzet alıń!',onlineTitle:'🌐 Onlayn oynaw',onlineText:'Oyındı tańlań hám tosınnan tańlanǵan qarsılas penen avtomat túrde jup bolıń.',chooseGame:'Oyındı tańlaw',openRooms:'Ashıq xanalar',gamesTitle:'Oyınlar',gamesSub:'Oynaw ushın oyındı tańlań.',friendsTitle:'Doslar',friendsSub:'8 sanlı ID arqalı dos tabıń.',addFriend:'Dos qosıw',sendRequest:'Soraw jiberiw',myFriends:'Meniń doslarım',friendsEmpty:'Házirinshe doslarıńız joq.',profileTitle:'Profil',gamesPlayed:'Oyınlar',wins:'Jeńisler',winRate:'Jeńis kórsetkishi',streak:'Eń jaqsı izbe-izlik',settings:'Sazlawlar',languageLabel:'Til',menuTitle:'Menyu',shop:'Dúkan',rating:'Reyting',tasks:'Tapsırmalar',friendsMenu:'Meniń doslarım',tabProfile:'👤<br>Profil',tabPlay:'🎲<br>Oynaw',tabMenu:'☰<br>Menyu'}
 };
-function setLanguage(lang){localStorage.setItem('qmg-lang',lang);const d=dict[lang]||dict.uz;Object.keys(d).forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML=d[k]});Object.keys(names).forEach(g=>{const e=document.getElementById(g);if(e)e.textContent=names[g][lang]});document.documentElement.lang=lang}
+function setLanguage(lang){lang='kaa';localStorage.setItem('qmg-lang','kaa');document.getElementById('language').value='kaa';const d=dict.kaa;Object.keys(d).forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML=d[k]});Object.keys(names).forEach(g=>{const e=document.getElementById(g);if(e)e.textContent=names[g][lang]});document.documentElement.lang=lang}
 async function loadTelegramLanguage(){if(!tg?.initData)return;try{const {data,error}=await supabaseClient.functions.invoke('telegram-bot',{body:{action:'get_language',initData:tg.initData}});if(!error&&data?.language&&dict[data.language]){document.getElementById('language').value=data.language;setLanguage(data.language)}}catch(e){}}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(id==='profile')tabProfile.classList.add('active');else if(id==='menu')tabMenu.classList.add('active');else tabPlay.classList.add('active')}
 let selectedGame='chess';
@@ -109,14 +109,14 @@ function canDomino(t,s){return !s.chain.length||t.includes(s.left)||t.includes(s
 function renderDomino(){
  const area=document.getElementById('dominoArea');if(!activeRoom||activeRoom.game!=='domino'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}area.classList.remove('hide');
  const s=dominoState(),i=activeRoom.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.status==='playing'&&activeRoom.players[activeRoom.turn_index]?.id===profileId;
- if(!s){document.getElementById('dominoStatus').textContent=myTurn?'Tarqatishni boshlang.':'Birinchi o‘yinchi tarqatishini kuting.';document.getElementById('dominoChain').textContent='Domino zanjiri hali bo‘sh.';document.getElementById('dominoHand').innerHTML='';return}
+ if(!s){document.getElementById('dominoStatus').textContent=myTurn?'Tarqatıwdı baslań.':'Birinshi oyınshınıń tarqatıwın kútiń.';document.getElementById('dominoChain').textContent='Domino dizbegi ele bos.';document.getElementById('dominoHand').innerHTML='';return}
  document.getElementById('dominoStatus').textContent=s.players.map((p,n)=>p.name+': '+p.hand.length+' ta').join(' · ')+' | Qolgan: '+s.pile.length;
  const chain=document.getElementById('dominoChain');chain.innerHTML='';s.chain.forEach(t=>{const e=document.createElement('span');e.className='pill';e.style.margin='3px';e.textContent=tileText(t);chain.append(e)});
  const hand=document.getElementById('dominoHand');hand.innerHTML='';(s.players[i]?.hand||[]).forEach((t,k)=>{const b=document.createElement('button');b.className='game';b.textContent=tileText(t);b.disabled=!myTurn||!canDomino(t,s);b.onclick=()=>placeDomino(k);hand.append(b)});
  document.querySelector('#dominoArea .btn').disabled=!myTurn||s.players[i]?.hand.some(t=>canDomino(t,s));
  document.querySelectorAll('#dominoArea .btn')[1].disabled=!!s;
 }
-async function saveDomino(s){const r=await gameApi('submit_move',{code:activeRoom.code,move:s});if(r.error){alert('Domino yurishi yuborilmadi: '+r.error.message);return false}const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);return true}
+async function saveDomino(s){const r=await gameApi('submit_move',{code:activeRoom.code,move:s});if(r.error){alert('Domino júrisı jiberilmedi: '+r.error.message);return false}const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);return true}
 async function startDomino(){if(activeRoom.status!=='playing'||activeRoom.players[activeRoom.turn_index]?.id!==profileId||dominoState())return;await saveDomino(newDominoState())}
 async function placeDomino(k){
  const s=dominoState(),i=s.players.findIndex(p=>p.id===profileId);if(!s||activeRoom.status!=='playing'||activeRoom.players[activeRoom.turn_index]?.id!==profileId)return;
@@ -128,7 +128,7 @@ async function placeDomino(k){
 }
 async function drawDomino(){
  const s=dominoState(),i=s?.players.findIndex(p=>p.id===profileId);if(!s||i<0||activeRoom.status!=='playing'||activeRoom.players[activeRoom.turn_index]?.id!==profileId)return;
- if(s.players[i].hand.some(t=>canDomino(t,s))){alert('Yurish mumkin bo‘lgan toshingiz bor.');return}
+ if(s.players[i].hand.some(t=>canDomino(t,s))){alert('Júriw múmkin bolǵan tasıńız bar.');return}
  if(s.pile.length){s.players[i].hand.push(s.pile.pop());s.keep_turn=true}else{s.keep_turn=false}
  await saveDomino(s)
 }
@@ -152,12 +152,12 @@ function renderLudo(){
  s.players.forEach((p,pi)=>p.pawns.forEach((progress,k)=>{if(progress<0){const [r,col]=ludoBases[pi][k];addDot(r,col,pi,p.name)}else if(progress===57){addDot(7,7,pi,p.name)}else if(progress<52){const [r,col]=ludoPath[(pi*13+progress)%52];addDot(r,col,pi,p.name)}else{const [r,col]=ludoHomes[pi][progress-52];addDot(r,col,pi,p.name)}}));
  cells.forEach(row=>row.forEach(cell=>board.append(cell)));
  document.getElementById('ludoDice').textContent='🎲 Zar: '+(s.dice||'—');
- const roll=document.getElementById('ludoRoll');roll.disabled=!myTurn||s.awaitingMove;roll.textContent=s.awaitingMove?'Donani tanlang':'Zar tashlash';
- document.getElementById('ludoNote').textContent=!myTurn?'Raqib navbati':s.awaitingMove?'Yuradigan donangizni tanlang':'Zar tashlang.';
+ const roll=document.getElementById('ludoRoll');roll.disabled=!myTurn||s.awaitingMove;roll.textContent=s.awaitingMove?'Tashtı tańlań':'Zar taslaw';
+ document.getElementById('ludoNote').textContent=!myTurn?'Qarsılas gezegi':s.awaitingMove?'Júretuǵın tasıńızdı tańlań':'Zar taslań.';
  const box=document.getElementById('ludoTokens');box.innerHTML='';
- if(i<0)return;s.players[i].pawns.forEach((p,k)=>{const b=document.createElement('button');b.className='game';b.innerHTML='<span class="emoji" style="color:'+ludoColors[i]+'">●</span><b>Don '+(k+1)+'</b><small>'+(p<0?'Uyda':p===57?'Finish':('Yo‘l: '+p+'/57'))+'</small>';b.disabled=!myTurn||!s.awaitingMove||!ludoValid(s,i,s.dice).includes(k);b.onclick=()=>moveLudo(k);box.append(b)});
+ if(i<0)return;s.players[i].pawns.forEach((p,k)=>{const b=document.createElement('button');b.className='game';b.innerHTML='<span class="emoji" style="color:'+ludoColors[i]+'">●</span><b>Tas '+(k+1)+'</b><small>'+(p<0?'Úyde':p===57?'Márre':('Jol: '+p+'/57'))+'</small>';b.disabled=!myTurn||!s.awaitingMove||!ludoValid(s,i,s.dice).includes(k);b.onclick=()=>moveLudo(k);box.append(b)});
 }
-async function saveLudo(s){const r=await gameApi('submit_move',{code:activeRoom.code,move:s});if(r.error){alert('Yurish yuborilmadi: '+r.error.message);return false}const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);return true}
+async function saveLudo(s){const r=await gameApi('submit_move',{code:activeRoom.code,move:s});if(r.error){alert('Júris jiberilmedi: '+r.error.message);return false}const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);return true}
 async function rollLudo(){
  const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId);if(i<0||activeRoom.status!=='playing'||activeRoom.players[activeRoom.turn_index]?.id!==profileId||s.awaitingMove)return;
  s.dice=1+Math.floor(Math.random()*6);const valid=ludoValid(s,i,s.dice);
@@ -190,12 +190,12 @@ function renderCheckers(){
  let state=activeRoom.game_state?.board?activeRoom.game_state:newCheckerState();
  const side=checkerSide(),captures=allCheckerCaptures(state,side);board.innerHTML='';
  for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){const r=side==='r'?rr:7-rr,c=side==='r'?cc:7-cc,btn=document.createElement('button');btn.className='sq '+((r+c)%2?'dark':'light')+(checkerSelected&&checkerSelected.r===r&&checkerSelected.c===c?' selected':'');const p=state.board[r][c];if(p){const token=document.createElement('span');token.className='checker-piece '+(p[0]==='r'?'red':'black');token.textContent=p[1]==='K'?'♛':'';btn.append(token)}btn.onclick=()=>tapChecker(r,c);board.append(btn)}
- document.getElementById('checkersNote').textContent=captures.length?'Majburiy urish bor — uradigan donani tanlang.':'Navbat: '+(side==='r'?'qizil':'qora');
+ document.getElementById('checkersNote').textContent=captures.length?'Májbúriy urıw bar — uratuǵın tashtı tańlań.':'Gezek: '+(side==='r'?'qızıl':'qara');
 }
 async function tapChecker(r,c){
  if(!activeRoom||activeRoom.status!=='playing')return;
  let state=activeRoom.game_state?.board?JSON.parse(JSON.stringify(activeRoom.game_state)):newCheckerState();
- const side=checkerSide();if(state.turn!==side){alert('Hozir raqibning navbati.');return}
+ const side=checkerSide();if(state.turn!==side){alert('Házir qarsılastıń gezegi.');return}
  const p=state.board[r][c],must=allCheckerCaptures(state,side);
  if(!checkerSelected){if(p&&p[0]===side&&(!must.length||checkerMoves(state,r,c,true).length)){checkerSelected={r,c};renderCheckers()}return}
  const from=checkerSelected;const moves=checkerMoves(state,from.r,from.c,must.length>0);const m=moves.find(x=>x.r===r&&x.c===c);
@@ -205,7 +205,7 @@ async function tapChecker(r,c){
  const more=m.capture&&checkerMoves(state,r,c,true).length>0;state.turn=more?side:(side==='r'?'b':'r');state.keep_turn=!!more;checkerSelected=more?{r,c}:null;
  if(!more){const all=allCheckerCaptures(state,state.turn);const hasMove=state.board.some((row,ri)=>row.some((v,ci)=>v&&v[0]===state.turn&&checkerMoves(state,ri,ci).length));if(!hasMove||!state.board.flat().some(v=>v&&v[0]===state.turn))state.winner=side}
  const result=await gameApi('submit_move',{code:activeRoom.code,move:state});
- if(result.error){alert('Yurish yuborilmadi: '+result.error.message);checkerSelected=null}
+ if(result.error){alert('Júris jiberilmedi: '+result.error.message);checkerSelected=null}
  const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data)
 }
 const chessGlyph={'wK':'♔','wQ':'♕','wR':'♖','wB':'♗','wN':'♘','wP':'♙','bK':'♚','bQ':'♛','bR':'♜','bB':'♝','bN':'♞','bP':'♟'};
@@ -226,20 +226,20 @@ function renderChess(){
   btn.textContent=piece?chessGlyph[piece.color+piece.type.toUpperCase()]:'';
   btn.setAttribute('aria-label',sq);btn.onclick=()=>tapChessSquare(sq);board.append(btn);
  }
- document.getElementById('chessNote').textContent=chessGame.game_over()?'Partiya tugadi.':(chessGame.turn()===side?'Siz oq/qora donalar bilan yurasiz.':'Raqib yurishini kuting.');
+ document.getElementById('chessNote').textContent=chessGame.game_over()?'Partiya tamamlandı.':(chessGame.turn()===side?'Siz oq/qara donalar bilan yurasiz.':'Qarsılastıń júrisin kútiń.');
 }
 async function tapChessSquare(sq){
  if(!activeRoom||activeRoom.status!=='playing'||!chessGame)return;
- const side=chessSide();if(chessGame.turn()!==side){alert('Hozir raqibning navbati.');return}
+ const side=chessSide();if(chessGame.turn()!==side){alert('Házir qarsılastıń gezegi.');return}
  const piece=chessGame.get(sq);
  if(!chessSelected){if(piece&&piece.color===side){chessSelected=sq;renderChess()}return}
  try{
   const move=chessGame.move({from:chessSelected,to:sq,promotion:'q'});
   chessSelected=null;
   if(!move){if(piece&&piece.color===side)chessSelected=sq;renderChess();return}
-  const state={fen:chessGame.fen(),san:move.san,from:move.from,to:move.to};if(chessGame.game_over())state.winner=chessGame.in_checkmate()?(chessGame.turn()==='w'?'Qora g‘alaba qildi':'Oq g‘alaba qildi'):'Durrang';
+  const state={fen:chessGame.fen(),san:move.san,from:move.from,to:move.to};if(chessGame.game_over())state.winner=chessGame.in_checkmate()?(chessGame.turn()==='w'?'Qara jeńiske eristi':'Aq jeńiske eristi'):'Teń oyın';
   const result=await gameApi('submit_move',{code:activeRoom.code,move:state});
-  if(result.error){chessGame.undo();alert('Yurish yuborilmadi: '+result.error.message)}
+  if(result.error){chessGame.undo();alert('Júris jiberilmedi: '+result.error.message)}
   const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();
   if(!latest.error)renderLiveRoom(latest.data);
  }catch(e){chessSelected=null;renderChess()}
@@ -251,24 +251,24 @@ function showLiveRoom(room){
  if(roomChannel) supabaseClient.removeChannel(roomChannel);
  roomChannel=supabaseClient.channel('room-'+room.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},payload=>renderLiveRoom(payload.new)).subscribe();
 }
-async function copyRoomCode(){if(!activeRoom)return;try{await navigator.clipboard.writeText(activeRoom.code);alert('Xona kodi nusxalandi!')}catch(e){prompt('Xona kodini nusxalang:',activeRoom.code)}}
+async function copyRoomCode(){if(!activeRoom)return;try{await navigator.clipboard.writeText(activeRoom.code);alert('Xana kodı kóshirildi!')}catch(e){prompt('Xana kodın kóshiriń:',activeRoom.code)}}
 function renderLiveRoom(r){
  if(!r)return;activeRoom=r;
- const matchBtn=document.getElementById('randomMatchBtn');if(matchBtn){matchBtn.disabled=r.status==='waiting'&&r.matchmaking===true;matchBtn.textContent=r.status==='playing'?'🎮 Raqib topildi! Yana o‘ynash':'🎲 Tasodifiy raqib bilan o‘ynash';}
- document.getElementById('liveStatus').textContent=r.status==='finished'?'🏆 O‘yin tugadi: '+(r.game_state?.winner||'yakunlandi'):r.status==='playing'?'O‘yin boshlandi!':'Raqib kutilmoqda...';
- document.getElementById('livePlayers').textContent='O‘yinchilar: '+(r.players||[]).map(p=>p.name).join(', ');
+ const matchBtn=document.getElementById('randomMatchBtn');if(matchBtn){matchBtn.disabled=r.status==='waiting'&&r.matchmaking===true;matchBtn.textContent=r.status==='playing'?'🎮 Qarsılas tabıldı! Jáne oynaw':'🎲 Tosınnan qarsılas penen oynaw';}
+ document.getElementById('liveStatus').textContent=r.status==='finished'?'🏆 Oyın tamamlandı: '+(r.game_state?.winner||'tamamlandı'):r.status==='playing'?'Oyın baslandı!':'Qarsılas kutilmoqda...';
+ document.getElementById('livePlayers').textContent='Oyınshılar: '+(r.players||[]).map(p=>p.name).join(', ');
  const who=r.players?.[r.turn_index]?.id;
- document.getElementById('liveTurn').textContent=r.status==='finished'?'O‘yin yakunlandi':r.status==='playing'?(who===profileId?'Sizning navbatingiz':'Raqib navbati'):'Xona to‘lishi kutilmoqda';
+ document.getElementById('liveTurn').textContent=r.status==='finished'?'O‘yin tamamlandı':r.status==='playing'?(who===profileId?'Sizdiń gezegińiz':'Qarsılas gezegi'):'Xananıń tolıwı kútilmekte';
  const log=document.getElementById('liveMoves');log.innerHTML='';
  renderChess();renderCheckers();renderLudo();renderDomino();
- (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
+ (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Qarsılas')+': '+JSON.stringify(m.move);log.append(p)});
 }
 async function findRandomOpponent(){
- const btn=document.getElementById('randomMatchBtn');if(btn){btn.disabled=true;btn.textContent='🔎 Raqib qidirilmoqda...'}
+ const btn=document.getElementById('randomMatchBtn');if(btn){btn.disabled=true;btn.textContent='🔎 Qarsılas qidirilmoqda...'}
  const result=await gameApi('quick_match',{game:selectedGame});
- if(result.error||!result.data?.room){if(btn){btn.disabled=false;btn.textContent='🎲 Tasodifiy raqib bilan o‘ynash'}alert('Raqib topishda xatolik: '+(result.error?.message||'Qayta urinib ko‘ring'));return}
+ if(result.error||!result.data?.room){if(btn){btn.disabled=false;btn.textContent='🎲 Tosınnan qarsılas penen oynaw'}alert('Qarsılas topishda xatolik: '+(result.error?.message||'Jáne urınıp kóriń'));return}
  const room=result.data.room;showLiveRoom(room);
- if(room.status==='playing'){document.getElementById('liveStatus').textContent='🎉 Raqib topildi! O‘yin boshlandi.';return}
+ if(room.status==='playing'){document.getElementById('liveStatus').textContent='🎉 Qarsılas topildi! O‘yin boshlandi.';return}
  document.getElementById('liveStatus').textContent='🔎 Siz navbatdasiz. Shu o‘yinni tanlagan boshqa o‘yinchi qidirilmoqda...';
  pollRandomMatch(room.id);
 }
@@ -280,33 +280,33 @@ async function pollRandomMatch(roomId){
 }
 async function createRoom(){
  const x=await gameApi('create_room',{game:selectedGame});
- if(x.error){alert('Xona yaratilmadi: '+x.error.message);return;}showLiveRoom(x.data.room);await loadRooms();
+ if(x.error){alert('Xana ashılmadı: '+x.error.message);return;}showLiveRoom(x.data.room);await loadRooms();
 }
 async function loadRooms(){
  const box=document.getElementById('roomsList');if(!box)return;
  const q=await supabaseClient.from('game_rooms').select('id,code,game,players,max_players').eq('status','waiting').order('created_at',{ascending:false}).limit(20);
- if(q.error){box.textContent='Xonalar yuklanmadi. Internetni tekshirib qayta urinib ko‘ring.';return;} box.innerHTML='';
- if(!q.data.length){box.textContent='Hozircha ochiq xona yo‘q. Birinchi bo‘lib xona yarating!';return;}
- q.data.forEach(r=>{const row=document.createElement('div');row.className='row';const info=document.createElement('div');const b=document.createElement('b');b.textContent=names[r.game][document.getElementById('language').value];const small=document.createElement('div');small.className='muted';small.textContent='Kod: '+r.code+' · '+r.players.length+'/'+r.max_players;info.append(b,small);const btn=document.createElement('button');btn.className='btn secondary';btn.textContent='Qo‘shilish';btn.onclick=()=>joinRoom(r.code);row.append(info,btn);box.append(row);});
+ if(q.error){box.textContent='Xanalar júklenbedi. Internet baylanısın tekserip, jáne urınıp kóriń.';return;} box.innerHTML='';
+ if(!q.data.length){box.textContent='Házirinshe ashıq xana joq. Birinshi bolıp xana ashań!';return;}
+ q.data.forEach(r=>{const row=document.createElement('div');row.className='row';const info=document.createElement('div');const b=document.createElement('b');b.textContent=names[r.game][document.getElementById('language').value];const small=document.createElement('div');small.className='muted';small.textContent='Kod: '+r.code+' · '+r.players.length+'/'+r.max_players;info.append(b,small);const btn=document.createElement('button');btn.className='btn secondary';btn.textContent='Qosılıw';btn.onclick=()=>joinRoom(r.code);row.append(info,btn);box.append(row);});
 }
 async function joinRoom(code){
- const clean=String(code||'').trim().toUpperCase();if(!clean){alert('Xona kodini kiriting.');return}
+ const clean=String(code||'').trim().toUpperCase();if(!clean){alert('Xana kodın kiritiń.');return}
  const q=await gameApi('join_room',{code:clean});
- if(q.error){alert('Xonaga kirib bo‘lmadi: '+q.error.message);return}
+ if(q.error){alert('Xanaǵa kiriw múmkin bolmadı: '+q.error.message);return}
  showLiveRoom(q.data.room);await loadRooms();
 }
 async function sendMove(){
- if(!activeRoom||activeRoom.status!=='playing'){alert('O‘yin hali boshlanmadi.');return}
- const value=document.getElementById('moveInput').value.trim();if(!value){alert('Yurishni yozing.');return}
+ if(!activeRoom||activeRoom.status!=='playing'){alert('Oyın ele baslanbadı.');return}
+ const value=document.getElementById('moveInput').value.trim();if(!value){alert('Júristi jazıń.');return}
  const result=await gameApi('submit_move',{code:activeRoom.code,move:{text:value}});
- if(result.error){alert('Yurish yuborilmadi: '+result.error.message);return}
+ if(result.error){alert('Júris jiberilmedi: '+result.error.message);return}
  document.getElementById('moveInput').value='';
  const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);
 }
-function addFriend(){const v=document.getElementById('friendId').value;const msg=document.getElementById('friendMsg');if(!/^\d{8}$/.test(v)){msg.textContent='ID aynan 8 ta raqamdan iborat bo‘lishi kerak.';return}msg.textContent='Namuna: server ulangach '+v+' ID egasiga do‘stlik so‘rovi yuboriladi.'}
-setLanguage(localStorage.getItem('qmg-lang')||'uz');
+function addFriend(){const v=document.getElementById('friendId').value;const msg=document.getElementById('friendMsg');if(!/^\d{8}$/.test(v)){msg.textContent='ID dál 8 sannan ibarat bolıwı kerek.';return}msg.textContent='Mısal: server jalǵanǵannan keyin '+v+' ID iyesine doslıq sorawı jiberiledi.'}
+setLanguage('kaa');
 authenticateTelegramPlayer();
-loadTelegramLanguage();
+// Qaraqalpaqsha til doimiy tanlangan.
 loadRooms();
 supabaseClient.channel('rooms-live').on('postgres_changes',{event:'*',schema:'public',table:'game_rooms'},()=>loadRooms()).subscribe();
 </script>
