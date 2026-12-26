@@ -159,7 +159,7 @@ function renderCheckers(){
  area.classList.remove('hide');
  let state=activeRoom.game_state?.board?activeRoom.game_state:newCheckerState();
  const side=checkerSide(),captures=allCheckerCaptures(state,side);board.innerHTML='';
- for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){const r=side==='r'?7-rr:rr,c=side==='r'?cc:7-cc,btn=document.createElement('button');btn.className='sq '+((r+c)%2?'dark':'light')+(checkerSelected&&checkerSelected.r===r&&checkerSelected.c===c?' selected':'');const p=state.board[r][c];if(p){const token=document.createElement('span');token.className='checker-piece '+(p[0]==='r'?'red':'black');token.textContent=p[1]==='K'?'♛':'';btn.append(token)}btn.onclick=()=>tapChecker(r,c);board.append(btn)}
+ for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){const r=side==='r'?rr:7-rr,c=side==='r'?cc:7-cc,btn=document.createElement('button');btn.className='sq '+((r+c)%2?'dark':'light')+(checkerSelected&&checkerSelected.r===r&&checkerSelected.c===c?' selected':'');const p=state.board[r][c];if(p){const token=document.createElement('span');token.className='checker-piece '+(p[0]==='r'?'red':'black');token.textContent=p[1]==='K'?'♛':'';btn.append(token)}btn.onclick=()=>tapChecker(r,c);board.append(btn)}
  document.getElementById('checkersNote').textContent=captures.length?'Majburiy urish bor — uradigan donani tanlang.':'Navbat: '+(side==='r'?'qizil':'qora');
 }
 async function tapChecker(r,c){
