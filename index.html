@@ -38,7 +38,7 @@ h1{font-size:29px;margin:15px 0 4px}p.sub{color:var(--muted);margin:0 0 18px}.he
    <button class="game" onclick="openGame('domino')"><span class="emoji">🁣</span><b>Domino</b><small>2 oyınshı</small></button>
   </div></section>
   <section id="friends" class="page"><h1 id="friendsTitle">Doslar</h1><p class="sub" id="friendsSub">8 sanlı ID arqalı dos tabıń.</p><div class="profilebox"><b id="addFriend">Dos qosıw</b><input class="field" id="friendId" inputmode="numeric" maxlength="8" placeholder="Mısalı: 10245873"><button class="btn full" onclick="addFriend()" id="sendRequest">Soraw jiberiw</button><p class="muted" id="friendMsg"></p></div><div class="section"><h3 id="myFriends">Meniń doslarım</h3></div><p class="muted" id="friendsEmpty">Házirinshe doslarıńız joq.</p></section>
-  <section id="profile" class="page"><h1 id="profileTitle">Profil</h1><div class="profilebox"><div style="font-size:22px">👤 <b id="playerName">Player</b></div><p class="muted">ID: <b id="playerId">—</b></p><span class="pill">FREE MEMBER</span><div class="stats"><div class="stat"><strong>0</strong><span id="gamesPlayed">Oyınlar</span></div><div class="stat"><strong>0</strong><span id="wins">Jeńisler</span></div><div class="stat"><strong>0%</strong><span id="winRate">Jeńis kórsetkishi</span></div><div class="stat"><strong>0</strong><span id="streak">Eń jaqsı izbe-izlik</span></div></div></div><div class="section"><h3 id="settings">Sazlawlar</h3></div><div class="row"><div class="lang">🌍 <b id="languageLabel">Til</b></div><select class="field" style="width:auto;margin:0" id="language" onchange="setLanguage(this.value)"><option value="kaa">🏴 Qaraqalpaqsha</option></select></div><div class="row"><div><b>👑 VIP — 30 kun</b><div class="muted">50 💎</div></div><button class="btn secondary" onclick="alert('VIP satıp alıw server hám tólem tekseriwine jalǵanǵannan keyin isleydu.')">Kóriw</button></div></section>
+  <section id="profile" class="page"><h1 id="profileTitle">Profil</h1><div class="profilebox"><div style="font-size:22px">👤 <b id="playerName">Player</b></div><p class="muted">ID: <b id="playerId">—</b></p><span class="pill" id="playerRole">FREE MEMBER</span><div class="stats"><div class="stat"><strong>0</strong><span id="gamesPlayed">Oyınlar</span></div><div class="stat"><strong>0</strong><span id="wins">Jeńisler</span></div><div class="stat"><strong>0%</strong><span id="winRate">Jeńis kórsetkishi</span></div><div class="stat"><strong>0</strong><span id="streak">Eń jaqsı izbe-izlik</span></div></div></div><div id="adminPanel" class="profilebox hide" style="margin-top:14px;border-color:#f5c85b"><h3>👑 ADMIN PANEL</h3><p class="muted">Tek admin ushın. Oyınshılar hám xanalar maǵlıwmatı.</p><button class="btn full" onclick="loadAdminOverview()">Jańalaw</button><h4>Oyınshılar</h4><div id="adminUsers" class="muted">Júklenbekte...</div><h4>Oyın xanaları</h4><div id="adminRooms" class="muted">Júklenbekte...</div></div><div class="section"><h3 id="settings">Sazlawlar</h3></div><div class="row"><div class="lang">🌍 <b id="languageLabel">Til</b></div><select class="field" style="width:auto;margin:0" id="language" onchange="setLanguage(this.value)"><option value="kaa">🏴 Qaraqalpaqsha</option></select></div><div class="row"><div><b>👑 VIP — 30 kun</b><div class="muted">50 💎</div></div><button class="btn secondary" onclick="alert('VIP satıp alıw server hám tólem tekseriwine jalǵanǵannan keyin isleydu.')">Kóriw</button></div></section>
   <section id="menu" class="page"><h1 id="menuTitle">Menyu</h1><div class="row">🛍 <b id="shop">Dúkanlar</b><span class="muted">→</span></div><div class="row">🏆 <b id="rating">Reyting</b><span class="muted">→</span></div><div class="row">🎯 <b id="tasks">Tapsırmalar</b><span class="pill">5 💎</span></div><div class="row">👥 <b id="friendsMenu">Meniń doslarım</b><span class="muted">→</span></div><div class="row">👑 <b>VIP</b><span class="muted">50 💎 / 30 kun</span></div></section>
   <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Artqa</button><h1 id="gameName">Oyın</h1><p class="sub">Basqa oyınshılar menen oynaw ushın tosınnan qarsılas tabıń yamasa xana ashıń.</p><button class="btn full" onclick="createRoom()">Xana ashıw</button><button id="randomMatchBtn" class="btn full" style="margin-top:10px;background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="findRandomOpponent()">🎲 Tosınnan qarsılas penen oynaw</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Dosıńızdı shaqırıw</button>
   <div class="profilebox" style="margin-top:14px"><b>🎟 Xana kodı menen kiriw</b><input class="field" id="roomCodeInput" maxlength="8" placeholder="8 sanlı kod"><button class="btn secondary full" onclick="joinRoom(document.getElementById('roomCodeInput').value)">Xanaǵa kiriw</button></div>
@@ -68,18 +68,33 @@ localStorage.setItem('qmg-profile', JSON.stringify({id:profileId,name:profileNam
 document.getElementById('playerName').textContent = profileName;
 document.getElementById('playerId').textContent = profileId;
 let telegramProfileReady=false;
+let isAdmin=false;
 async function authenticateTelegramPlayer(){
  if(!tg?.initData)return false;
  const {data,error}=await supabaseClient.functions.invoke('telegram-game-api',{body:{action:'auth',initData:tg.initData,preferredId:profileId}});
  if(error||!data?.profile)return false;
- profileId=data.profile.id;profileName=data.profile.name;telegramProfileReady=true;
+ profileId=data.profile.id;profileName=data.profile.name;isAdmin=data.is_admin===true;telegramProfileReady=true;
+ const role=document.getElementById("playerRole");if(role)role.textContent=isAdmin?"👑 ADMIN":"FREE MEMBER";
+ const panel=document.getElementById("adminPanel");if(panel)panel.classList.toggle("hide",!isAdmin);
  localStorage.setItem('qmg-profile',JSON.stringify({id:profileId,name:profileName}));
  document.getElementById('playerName').textContent=profileName;document.getElementById('playerId').textContent=profileId;
+ if(isAdmin)loadAdminOverview();
  return true;
 }
 async function gameApi(action,payload={}){
  if(!telegramProfileReady){const ok=await authenticateTelegramPlayer();if(!ok)return {error:{message:'Telegram menen qáwipsiz baylanıs sazlanbaǵan.'}}}
  return await supabaseClient.functions.invoke('telegram-game-api',{body:{action,initData:tg.initData,...payload}});
+}
+async function loadAdminOverview(){
+ if(!isAdmin)return;
+ const result=await gameApi("admin_overview");
+ if(result.error||!result.data){alert("Admin maǵlıwmatı júklenbedi.");return}
+ const usersBox=document.getElementById("adminUsers"),roomsBox=document.getElementById("adminRooms");
+ usersBox.textContent="";roomsBox.textContent="";
+ (result.data.users||[]).forEach(u=>{const row=document.createElement("p");row.textContent=u.display_name+" — ID: "+u.public_id;usersBox.append(row)});
+ (result.data.rooms||[]).forEach(r=>{const row=document.createElement("p");row.textContent=r.game+" — "+r.code+" — "+r.status;roomsBox.append(row)});
+ if(!result.data.users?.length)usersBox.textContent="Oyınshı joq";
+ if(!result.data.rooms?.length)roomsBox.textContent="Xana joq";
 }
 const names={chess:{uz:'Shaxmat',ru:'Шахматы',en:'Chess',kk:'Шахмат',kaa:'Шахмат'},checkers:{uz:'Shashka',ru:'Шашки',en:'Checkers',kk:'Дойбы',kaa:'Шашка'},ludo:{uz:'Ludo',ru:'Лудо',en:'Ludo',kk:'Лудо',kaa:'Ludo'},domino:{uz:'Domino',ru:'Домино',en:'Dominoes',kk:'Домино',kaa:'Домино'}};
 const dict={
