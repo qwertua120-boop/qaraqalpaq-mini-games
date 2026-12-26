@@ -30,6 +30,7 @@ h1{font-size:29px;margin:15px 0 4px}p.sub{color:var(--muted);margin:0 0 18px}.he
    <div class="section"><h3 id="openRooms">Ochiq xonalar</h3><span class="pill">ONLINE</span></div>
    <div class="row"><div><b>Random 1 × 1</b><div class="muted">Shaxmat · 1/2</div></div><button class="btn secondary" onclick="alert('Hozircha namuna. Server ulangach haqiqiy xona ochiladi.')">Qo‘shilish</button></div>
    <div class="row"><div><b>Ludo xona</b><div class="muted">Ludo · 2/4</div></div><button class="btn secondary" onclick="alert('Hozircha namuna. Server ulangach haqiqiy xona ochiladi.')">Qo‘shilish</button></div>
+   <div id="roomsList"></div>
   </section>
   <section id="games" class="page"><h1 id="gamesTitle">O‘yinlar</h1><p class="sub" id="gamesSub">O‘ynash uchun o‘yinni tanlang.</p><div class="grid">
    <button class="game" onclick="openGame('chess')"><span class="emoji">♟️</span><b>Shaxmat</b><small>Do‘st bilan yoki xona orqali</small></button>
@@ -79,7 +80,20 @@ function openGame(g){selectedGame=g;document.getElementById('gameName').textCont
 
 const roomSizes={chess:2,checkers:2,ludo:4,domino:4};
 async function createRoom(){const x=await supabaseClient.from('game_rooms').insert({game:selectedGame,host_name:profileName,host_player_id:profileId,max_players:roomSizes[selectedGame],players:[{id:profileId,name:profileName}]}).select('code').single();if(x.error){alert('Xona yaratilmadi.');return;}alert('Xona kodi: '+x.data.code);}
+async function loadRooms(){
+ const box=document.getElementById('roomsList');if(!box)return;
+ const q=await supabaseClient.from('game_rooms').select('id,code,game,players,max_players').eq('status','waiting').order('created_at',{ascending:false}).limit(20);
+ if(q.error){box.textContent='Xonalar yuklanmadi.';return;} box.innerHTML='';
+ q.data.forEach(r=>{const row=document.createElement('div');row.className='row';const info=document.createElement('div');const b=document.createElement('b');b.textContent=names[r.game][document.getElementById('language').value];const small=document.createElement('div');small.className='muted';small.textContent='Kod: '+r.code+' · '+r.players.length+'/'+r.max_players;info.append(b,small);const btn=document.createElement('button');btn.className='btn secondary';btn.textContent='Qo‘shilish';btn.onclick=()=>joinRoom(r.code);row.append(info,btn);box.append(row);});
+}
+async function joinRoom(code){
+ const q=await supabaseClient.from('game_rooms').select('*').eq('code',code).single();if(q.error){alert('Xona topilmadi.');return;}
+ const r=q.data;if(r.players.some(p=>p.id===profileId)){alert('Siz bu xonadasiz.');return;}if(r.players.length>=r.max_players){alert('Xona to‘la.');return;}
+ const ps=r.players.concat([{id:profileId,name:profileName}]);const u=await supabaseClient.from('game_rooms').update({players:ps,status:ps.length>=r.max_players?'playing':'waiting'}).eq('id',r.id).eq('status','waiting');if(u.error){alert('Qo‘shilish amalga oshmadi.');return;}alert('Xonaga qo‘shildingiz: '+code);await loadRooms();
+}
 function addFriend(){const v=document.getElementById('friendId').value;const msg=document.getElementById('friendMsg');if(!/^\d{8}$/.test(v)){msg.textContent='ID aynan 8 ta raqamdan iborat bo‘lishi kerak.';return}msg.textContent='Namuna: server ulangach '+v+' ID egasiga do‘stlik so‘rovi yuboriladi.'}
 setLanguage(localStorage.getItem('qmg-lang')||'uz');
+loadRooms();
+supabaseClient.channel('rooms-live').on('postgres_changes',{event:'*',schema:'public',table:'game_rooms'},()=>loadRooms()).subscribe();
 </script>
 </body></html>
