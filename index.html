@@ -76,6 +76,7 @@ kk:{welcome:'Ойындар әлеміне қош келдіңіз!',subtitle:'�
 kaa:{welcome:'Oyınlar dúnyasına xosh keldińiz!',subtitle:'Doslarıńız benen haqıyqıy onlayn oynañ.',onlineTitle:'🌐 Onlayn oynaw',onlineText:'Oyındı tańlań hám doslarıńızdı shaqırıń.',chooseGame:'Oyındı tańlaw',openRooms:'Ashıq xanalar',gamesTitle:'Oyınlar',gamesSub:'Oyın tańlań.',friendsTitle:'Doslar',friendsSub:'8 sanlı ID arqalı dos tabıń.',addFriend:'Dos qosıw',sendRequest:'Soraw jiberiw',myFriends:'Meniń doslarım',friendsEmpty:'Házir doslar joq.',profileTitle:'Profil',gamesPlayed:'Oyınlar',wins:'Jeńisler',winRate:'Jeńis payızı',streak:'Eń jaqsı izbe-izlik',settings:'Sazlawlar',languageLabel:'Til',menuTitle:'Menyu',shop:'Dúkanlar',rating:'Reyting',tasks:'Tapsırmalar',friendsMenu:'Meniń doslarım',tabProfile:'👤<br>Profil',tabPlay:'🎲<br>Oynaw',tabMenu:'☰<br>Menyu'}
 };
 function setLanguage(lang){localStorage.setItem('qmg-lang',lang);const d=dict[lang]||dict.uz;Object.keys(d).forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML=d[k]});Object.keys(names).forEach(g=>{const e=document.getElementById(g);if(e)e.textContent=names[g][lang]});document.documentElement.lang=lang}
+async function loadTelegramLanguage(){if(!tg?.initData)return;try{const {data,error}=await supabaseClient.functions.invoke('telegram-bot',{body:{action:'get_language',initData:tg.initData}});if(!error&&data?.language&&dict[data.language]){document.getElementById('language').value=data.language;setLanguage(data.language)}}catch(e){}}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(id==='profile')tabProfile.classList.add('active');else if(id==='menu')tabMenu.classList.add('active');else tabPlay.classList.add('active')}
 let selectedGame='chess';
 function openGame(g){selectedGame=g;document.getElementById('gameName').textContent=names[g][document.getElementById('language').value];showPage('gameDetail')}
@@ -274,6 +275,7 @@ async function sendMove(){
 }
 function addFriend(){const v=document.getElementById('friendId').value;const msg=document.getElementById('friendMsg');if(!/^\d{8}$/.test(v)){msg.textContent='ID aynan 8 ta raqamdan iborat bo‘lishi kerak.';return}msg.textContent='Namuna: server ulangach '+v+' ID egasiga do‘stlik so‘rovi yuboriladi.'}
 setLanguage(localStorage.getItem('qmg-lang')||'uz');
+loadTelegramLanguage();
 loadRooms();
 supabaseClient.channel('rooms-live').on('postgres_changes',{event:'*',schema:'public',table:'game_rooms'},()=>loadRooms()).subscribe();
 </script>
