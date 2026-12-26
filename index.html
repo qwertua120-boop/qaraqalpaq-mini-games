@@ -112,7 +112,7 @@ async function tapChecker(r,c){
  if(!m){checkerSelected=p&&p[0]===side?{r,c}:null;renderCheckers();return}
  const piece=state.board[from.r][from.c];state.board[from.r][from.c]=null;state.board[r][c]=piece;if(m.capture)state.board[m.capture.r][m.capture.c]=null;
  if((piece[0]==='r'&&r===0)||(piece[0]==='b'&&r===7))state.board[r][c]=piece[0]+'K';
- const more=m.capture&&checkerMoves(state,r,c,true).length>0;state.turn=more?side:(side==='r'?'b':'r');checkerSelected=more?{r,c}:null;
+ const more=m.capture&&checkerMoves(state,r,c,true).length>0;state.turn=more?side:(side==='r'?'b':'r');state.keep_turn=!!more;checkerSelected=more?{r,c}:null;
  if(!more){const all=allCheckerCaptures(state,state.turn);const hasMove=state.board.some((row,ri)=>row.some((v,ci)=>v&&v[0]===state.turn&&checkerMoves(state,ri,ci).length));if(!hasMove||!state.board.flat().some(v=>v&&v[0]===state.turn))state.winner=side}
  const result=await supabaseClient.rpc('submit_game_move',{p_code:activeRoom.code,p_player_id:profileId,p_move:state});
  if(result.error){alert('Yurish yuborilmadi: '+result.error.message);checkerSelected=null}
