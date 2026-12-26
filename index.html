@@ -137,7 +137,7 @@ function ludoState(){return activeRoom?.game_state?.players?JSON.parse(JSON.stri
 function ludoValid(s,i,d){const pos=s.players[i].pawns;return pos.map((p,k)=>({p,k})).filter(x=>x.p<0?d===6:x.p+d<=57).map(x=>x.k)}
 function renderLudo(){
  const area=document.getElementById('ludoArea');if(!activeRoom||activeRoom.game!=='ludo'||!['playing','finished'].includes(activeRoom.status)){area.classList.add('hide');return}
- area.classList.remove('hide');const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.players[activeRoom.turn_index]?.id===profileId;
+ area.classList.remove('hide');const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.status==='playing'&&activeRoom.players[activeRoom.turn_index]?.id===profileId;
  const playersBox=document.getElementById('ludoPlayers');playersBox.innerHTML='';s.players.forEach(p=>{const row=document.createElement('div');row.className='row';const label=document.createElement('b');label.style.color=ludoColors[p.color];label.textContent='● '+p.name;const count=document.createElement('span');count.textContent=p.pawns.filter(x=>x===57).length+'/4 finish';row.append(label,count);playersBox.append(row)});
  const board=document.getElementById('ludoBoard');board.innerHTML='';
  const cells=Array.from({length:15},()=>Array.from({length:15},()=>{const e=document.createElement('div');e.className='ludo-cell';return e}));
