@@ -40,7 +40,7 @@ h1{font-size:29px;margin:15px 0 4px}p.sub{color:var(--muted);margin:0 0 18px}.he
   <section id="friends" class="page"><h1 id="friendsTitle">Do‘stlar</h1><p class="sub" id="friendsSub">8 xonali ID orqali do‘st toping.</p><div class="profilebox"><b id="addFriend">Do‘st qo‘shish</b><input class="field" id="friendId" inputmode="numeric" maxlength="8" placeholder="Masalan: 10245873"><button class="btn full" onclick="addFriend()" id="sendRequest">So‘rov yuborish</button><p class="muted" id="friendMsg"></p></div><div class="section"><h3 id="myFriends">Mening do‘stlarim</h3></div><p class="muted" id="friendsEmpty">Hozircha do‘stlar yo‘q.</p></section>
   <section id="profile" class="page"><h1 id="profileTitle">Profil</h1><div class="profilebox"><div style="font-size:22px">👤 <b id="playerName">Player</b></div><p class="muted">ID: <b id="playerId">—</b></p><span class="pill">FREE MEMBER</span><div class="stats"><div class="stat"><strong>0</strong><span id="gamesPlayed">O‘yinlar</span></div><div class="stat"><strong>0</strong><span id="wins">G‘alabalar</span></div><div class="stat"><strong>0%</strong><span id="winRate">G‘alaba foizi</span></div><div class="stat"><strong>0</strong><span id="streak">Eng yaxshi seriya</span></div></div></div><div class="section"><h3 id="settings">Sozlamalar</h3></div><div class="row"><div class="lang">🌍 <b id="languageLabel">Til</b></div><select class="field" style="width:auto;margin:0" id="language" onchange="setLanguage(this.value)"><option value="uz">🇺🇿 O‘zbekcha</option><option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option><option value="kk">🇰🇿 Қазақша</option><option value="kaa">🏴 Qaraqalpaqsha</option></select></div><div class="row"><div><b>👑 VIP — 30 kun</b><div class="muted">50 💎</div></div><button class="btn secondary" onclick="alert('VIP xaridi server va to‘lov tekshiruvi ulangach ishlaydi.')">Ko‘rish</button></div></section>
   <section id="menu" class="page"><h1 id="menuTitle">Menyu</h1><div class="row">🛍 <b id="shop">Do‘konlar</b><span class="muted">→</span></div><div class="row">🏆 <b id="rating">Reyting</b><span class="muted">→</span></div><div class="row">🎯 <b id="tasks">Topshiriqlar</b><span class="pill">5 💎</span></div><div class="row">👥 <b id="friendsMenu">Mening do‘stlarim</b><span class="muted">→</span></div><div class="row">👑 <b>VIP</b><span class="muted">50 💎 / 30 kun</span></div></section>
-  <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Orqaga</button><h1 id="gameName">O‘yin</h1><p class="sub">Haqiqiy o‘yinchilar bilan o‘ynash uchun xona yarating yoki do‘stingizni taklif qiling.</p><button class="btn full" onclick="createRoom()">Xona yaratish</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Do‘stni taklif qilish</button>
+  <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Orqaga</button><h1 id="gameName">O‘yin</h1><p class="sub">Haqiqiy o‘yinchilar bilan o‘ynash uchun xona yarating yoki do‘stingizni taklif qiling.</p><button class="btn full" onclick="createRoom()">Xona yaratish</button><button id="randomMatchBtn" class="btn full" style="margin-top:10px;background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="findRandomOpponent()">🎲 Tasodifiy raqib bilan o‘ynash</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Do‘stni taklif qilish</button>
   <div class="profilebox" style="margin-top:14px"><b>🎟 Xona kodiga kirish</b><input class="field" id="roomCodeInput" maxlength="8" placeholder="8 xonali kod"><button class="btn secondary full" onclick="joinRoom(document.getElementById('roomCodeInput').value)">Xonaga kirish</button></div>
   <div id="liveGame" class="profilebox hide" style="margin-top:14px"><h3>Jonli o‘yin</h3><p class="muted">Xona: <b id="liveCode"></b> <button class="btn secondary" style="padding:6px 10px;font-size:12px" onclick="copyRoomCode()">Kod nusxalash</button></p><p id="liveStatus">Raqib kutilmoqda...</p><div id="livePlayers"></div><div id="liveTurn" class="pill">Navbat aniqlanmoqda</div><div id="chessArea" class="hide"><div id="chessBoard" class="board"></div><p class="boardnote" id="chessNote">Katakni tanlab yurish qiling.</p></div><div id="checkersArea" class="hide"><div id="checkersBoard" class="board"></div><p class="boardnote" id="checkersNote">Donani tanlang, keyin boradigan katakni bosing.</p></div><div id="ludoArea" class="hide"><div id="ludoPlayers"></div><div id="ludoBoard" class="ludo-board"></div><div class="row"><b id="ludoDice">🎲 Zar: —</b><button class="btn" id="ludoRoll" onclick="rollLudo()">Zar tashlash</button></div><p class="boardnote" id="ludoNote">Navbatingizni kuting.</p><div id="ludoTokens" class="grid"></div></div><div id="dominoArea" class="hide"><div id="dominoStatus" class="boardnote"></div><div id="dominoChain" class="row" style="flex-wrap:wrap;justify-content:center"></div><div id="dominoHand" class="grid"></div><div class="row"><button class="btn secondary" onclick="drawDomino()">Tosh olish / navbat</button><button class="btn" onclick="startDomino()">Tarqatish</button></div></div><div id="liveMoves" style="max-height:180px;overflow:auto;margin:12px 0"></div><div id="genericMoveControls" class="hide"><input id="moveInput" class="field" maxlength="120" placeholder="Yurishingizni yozing"><button class="btn full" onclick="sendMove()">Yurishni yuborish</button></div></div>
   <div class="section"><h3>Do‘kon</h3></div><div class="shopcard">🎨 Skinlar: Oddiy · Epik · Afsonaviy<br><span class="price">💎 Olmos bilan</span></div></section>
@@ -96,7 +96,7 @@ let selectedGame='chess';
 function openGame(g){selectedGame=g;document.getElementById('gameName').textContent=names[g][document.getElementById('language').value];showPage('gameDetail')}
 
 const roomSizes={chess:2,checkers:2,ludo:2,domino:2};
-let activeRoom=null, roomChannel=null;
+let activeRoom=null, roomChannel=null, matchPollTimer=null;
 let chessGame=null, chessSelected=null, checkerSelected=null;
 const ludoColors=['#df5151','#398be8','#e6b943','#4abf83'];
 const ludoPath=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
@@ -245,6 +245,7 @@ async function tapChessSquare(sq){
  }catch(e){chessSelected=null;renderChess()}
 }
 function showLiveRoom(room){
+ if(matchPollTimer){clearTimeout(matchPollTimer);matchPollTimer=null;}
  activeRoom=room;document.getElementById('liveGame').classList.remove('hide');document.getElementById('liveCode').textContent=room.code;
  if(room.game==='chess'&&window.Chess){chessGame=new Chess();if(room.game_state?.fen)try{chessGame.load(room.game_state.fen)}catch(e){} }else chessGame=null;chessSelected=null;checkerSelected=null;renderLiveRoom(room);showPage('gameDetail');
  if(roomChannel) supabaseClient.removeChannel(roomChannel);
@@ -253,6 +254,7 @@ function showLiveRoom(room){
 async function copyRoomCode(){if(!activeRoom)return;try{await navigator.clipboard.writeText(activeRoom.code);alert('Xona kodi nusxalandi!')}catch(e){prompt('Xona kodini nusxalang:',activeRoom.code)}}
 function renderLiveRoom(r){
  if(!r)return;activeRoom=r;
+ const matchBtn=document.getElementById('randomMatchBtn');if(matchBtn){matchBtn.disabled=r.status==='waiting'&&r.matchmaking===true;matchBtn.textContent=r.status==='playing'?'🎮 Raqib topildi! Yana o‘ynash':'🎲 Tasodifiy raqib bilan o‘ynash';}
  document.getElementById('liveStatus').textContent=r.status==='finished'?'🏆 O‘yin tugadi: '+(r.game_state?.winner||'yakunlandi'):r.status==='playing'?'O‘yin boshlandi!':'Raqib kutilmoqda...';
  document.getElementById('livePlayers').textContent='O‘yinchilar: '+(r.players||[]).map(p=>p.name).join(', ');
  const who=r.players?.[r.turn_index]?.id;
@@ -260,6 +262,21 @@ function renderLiveRoom(r){
  const log=document.getElementById('liveMoves');log.innerHTML='';
  renderChess();renderCheckers();renderLudo();renderDomino();
  (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
+}
+async function findRandomOpponent(){
+ const btn=document.getElementById('randomMatchBtn');if(btn){btn.disabled=true;btn.textContent='🔎 Raqib qidirilmoqda...'}
+ const result=await gameApi('quick_match',{game:selectedGame});
+ if(result.error||!result.data?.room){if(btn){btn.disabled=false;btn.textContent='🎲 Tasodifiy raqib bilan o‘ynash'}alert('Raqib topishda xatolik: '+(result.error?.message||'Qayta urinib ko‘ring'));return}
+ const room=result.data.room;showLiveRoom(room);
+ if(room.status==='playing'){document.getElementById('liveStatus').textContent='🎉 Raqib topildi! O‘yin boshlandi.';return}
+ document.getElementById('liveStatus').textContent='🔎 Siz navbatdasiz. Shu o‘yinni tanlagan boshqa o‘yinchi qidirilmoqda...';
+ pollRandomMatch(room.id);
+}
+async function pollRandomMatch(roomId){
+ if(!activeRoom||activeRoom.id!==roomId||activeRoom.status!=='waiting')return;
+ const q=await supabaseClient.from('game_rooms').select('*').eq('id',roomId).single();
+ if(!q.error&&q.data){renderLiveRoom(q.data);if(q.data.status==='playing'){if(matchPollTimer){clearTimeout(matchPollTimer);matchPollTimer=null;}return}}
+ matchPollTimer=setTimeout(()=>pollRandomMatch(roomId),1800);
 }
 async function createRoom(){
  const x=await gameApi('create_room',{game:selectedGame});
