@@ -227,7 +227,8 @@ function renderLiveRoom(r){
  const who=r.players?.[r.turn_index]?.id;
  document.getElementById('liveTurn').textContent=r.status==='playing'?(who===profileId?'Sizning navbatingiz':'Raqib navbati'):'Xona to‘lishi kutilmoqda';
  const log=document.getElementById('liveMoves');log.innerHTML='';
- renderChess();renderCheckers();renderLudo();renderDomino();\n (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
+ renderChess();renderCheckers();renderLudo();renderDomino();
+ (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
 }
 async function createRoom(){
  const x=await supabaseClient.from('game_rooms').insert({game:selectedGame,host_name:profileName,host_player_id:profileId,max_players:roomSizes[selectedGame],players:[{id:profileId,name:profileName}],game_state:{},move_log:[],turn_index:0}).select('*').single();
