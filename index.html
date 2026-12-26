@@ -42,7 +42,7 @@ h1{font-size:29px;margin:15px 0 4px}p.sub{color:var(--muted);margin:0 0 18px}.he
   <section id="menu" class="page"><h1 id="menuTitle">Menyu</h1><div class="row">🛍 <b id="shop">Do‘konlar</b><span class="muted">→</span></div><div class="row">🏆 <b id="rating">Reyting</b><span class="muted">→</span></div><div class="row">🎯 <b id="tasks">Topshiriqlar</b><span class="pill">5 💎</span></div><div class="row">👥 <b id="friendsMenu">Mening do‘stlarim</b><span class="muted">→</span></div><div class="row">👑 <b>VIP</b><span class="muted">50 💎 / 30 kun</span></div></section>
   <section id="gameDetail" class="page"><button class="btn secondary" onclick="showPage('games')">← Orqaga</button><h1 id="gameName">O‘yin</h1><p class="sub">Haqiqiy o‘yinchilar bilan o‘ynash uchun xona yarating yoki do‘stingizni taklif qiling.</p><button class="btn full" onclick="createRoom()">Xona yaratish</button><button class="btn secondary full" style="margin-top:10px" onclick="showPage('friends')">Do‘stni taklif qilish</button>
   <div class="profilebox" style="margin-top:14px"><b>🎟 Xona kodiga kirish</b><input class="field" id="roomCodeInput" maxlength="8" placeholder="8 xonali kod"><button class="btn secondary full" onclick="joinRoom(document.getElementById('roomCodeInput').value)">Xonaga kirish</button></div>
-  <div id="liveGame" class="profilebox hide" style="margin-top:14px"><h3>Jonli o‘yin</h3><p class="muted">Xona: <b id="liveCode"></b></p><p id="liveStatus">Raqib kutilmoqda...</p><div id="livePlayers"></div><div id="liveTurn" class="pill">Navbat aniqlanmoqda</div><div id="chessArea" class="hide"><div id="chessBoard" class="board"></div><p class="boardnote" id="chessNote">Katakni tanlab yurish qiling.</p></div><div id="checkersArea" class="hide"><div id="checkersBoard" class="board"></div><p class="boardnote" id="checkersNote">Donani tanlang, keyin boradigan katakni bosing.</p></div><div id="liveMoves" style="max-height:180px;overflow:auto;margin:12px 0"></div><input id="moveInput" class="field" maxlength="120" placeholder="Yurishingizni yozing"><button class="btn full" onclick="sendMove()">Yurishni yuborish</button></div>
+  <div id="liveGame" class="profilebox hide" style="margin-top:14px"><h3>Jonli o‘yin</h3><p class="muted">Xona: <b id="liveCode"></b></p><p id="liveStatus">Raqib kutilmoqda...</p><div id="livePlayers"></div><div id="liveTurn" class="pill">Navbat aniqlanmoqda</div><div id="chessArea" class="hide"><div id="chessBoard" class="board"></div><p class="boardnote" id="chessNote">Katakni tanlab yurish qiling.</p></div><div id="checkersArea" class="hide"><div id="checkersBoard" class="board"></div><p class="boardnote" id="checkersNote">Donani tanlang, keyin boradigan katakni bosing.</p></div><div id="ludoArea" class="hide"><div id="ludoPlayers"></div><div class="row"><b id="ludoDice">🎲 Zar: —</b><button class="btn" id="ludoRoll" onclick="rollLudo()">Zar tashlash</button></div><p class="boardnote" id="ludoNote">Navbatingizni kuting.</p><div id="ludoTokens" class="grid"></div></div><div id="liveMoves" style="max-height:180px;overflow:auto;margin:12px 0"></div><input id="moveInput" class="field" maxlength="120" placeholder="Yurishingizni yozing"><button class="btn full" onclick="sendMove()">Yurishni yuborish</button></div>
   <div class="section"><h3>Do‘kon</h3></div><div class="shopcard">🎨 Skinlar: Oddiy · Epik · Afsonaviy<br><span class="price">💎 Olmos bilan</span></div></section>
  </main>
 </div>
@@ -83,6 +83,36 @@ function openGame(g){selectedGame=g;document.getElementById('gameName').textCont
 const roomSizes={chess:2,checkers:2,ludo:4,domino:4};
 let activeRoom=null, roomChannel=null;
 let chessGame=null, chessSelected=null, checkerSelected=null;
+const ludoColors=['#df5151','#398be8','#e6b943','#4abf83'];
+function newLudoState(){return {players:activeRoom.players.map((p,i)=>({id:p.id,name:p.name,color:i,pawns:[-1,-1,-1,-1]})),dice:null,awaitingMove:false,keep_turn:false}}
+function ludoState(){return activeRoom?.game_state?.players?JSON.parse(JSON.stringify(activeRoom.game_state)):newLudoState()}
+function ludoValid(s,i,d){const pos=s.players[i].pawns;return pos.map((p,k)=>({p,k})).filter(x=>x.p<0?d===6:x.p+d<=57).map(x=>x.k)}
+function renderLudo(){
+ const area=document.getElementById('ludoArea');if(!activeRoom||activeRoom.game!=='ludo'||activeRoom.status!=='playing'){area.classList.add('hide');return}
+ area.classList.remove('hide');const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId),myTurn=activeRoom.players[activeRoom.turn_index]?.id===profileId;
+ document.getElementById('ludoPlayers').innerHTML=s.players.map(p=>'<div class="row"><b style="color:'+ludoColors[p.color]+'">● '+p.name+'</b><span>'+p.pawns.filter(x=>x===57).length+'/4 finish</span></div>').join('');
+ document.getElementById('ludoDice').textContent='🎲 Zar: '+(s.dice||'—');
+ const roll=document.getElementById('ludoRoll');roll.disabled=!myTurn||s.awaitingMove;roll.textContent=s.awaitingMove?'Donani tanlang':'Zar tashlash';
+ document.getElementById('ludoNote').textContent=!myTurn?'Raqib navbati':s.awaitingMove?'Yuradigan donangizni tanlang':'Zar tashlang.';
+ const box=document.getElementById('ludoTokens');box.innerHTML='';
+ if(i<0)return;s.players[i].pawns.forEach((p,k)=>{const b=document.createElement('button');b.className='game';b.innerHTML='<span class="emoji" style="color:'+ludoColors[i]+'">●</span><b>Don '+(k+1)+'</b><small>'+(p<0?'Uyda':p===57?'Finish':('Yo‘l: '+p+'/57'))+'</small>';b.disabled=!myTurn||!s.awaitingMove||!ludoValid(s,i,s.dice).includes(k);b.onclick=()=>moveLudo(k);box.append(b)});
+}
+async function saveLudo(s){const r=await supabaseClient.rpc('submit_game_move',{p_code:activeRoom.code,p_player_id:profileId,p_move:s});if(r.error){alert('Yurish yuborilmadi: '+r.error.message);return false}const latest=await supabaseClient.from('game_rooms').select('*').eq('id',activeRoom.id).single();if(!latest.error)renderLiveRoom(latest.data);return true}
+async function rollLudo(){
+ const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId);if(i<0||activeRoom.players[activeRoom.turn_index]?.id!==profileId||s.awaitingMove)return;
+ s.dice=1+Math.floor(Math.random()*6);const valid=ludoValid(s,i,s.dice);
+ if(!valid.length){s.awaitingMove=false;s.keep_turn=s.dice===6;s.dice=null;await saveLudo(s);return}
+ s.awaitingMove=true;s.keep_turn=true;await saveLudo(s);
+}
+async function moveLudo(k){
+ const s=ludoState(),i=s.players.findIndex(p=>p.id===profileId);if(i<0||!s.awaitingMove||!ludoValid(s,i,s.dice).includes(k))return;
+ const roll=s.dice,old=s.players[i].pawns[k],next=old<0?0:old+roll;s.players[i].pawns[k]=next;
+ let captured=false;
+ if(next<52){const cell=(i*13+next)%52,safe=[0,8,13,21,26,34,39,47].includes(cell);if(!safe)s.players.forEach((op,oi)=>{if(oi!==i)op.pawns=op.pawns.map(p=>{if(p>=0&&p<52&&(oi*13+p)%52===cell){captured=true;return -1}return p})})}
+ s.dice=null;s.awaitingMove=false;s.keep_turn=roll===6||captured;
+ if(s.players[i].pawns.every(p=>p===57))s.winner=s.players[i].name;
+ await saveLudo(s);
+}
 function newCheckerState(){const b=Array.from({length:8},()=>Array(8).fill(null));for(let r=0;r<3;r++)for(let x=0;x<8;x++)if((r+x)%2===1)b[r][x]='b';for(let r=5;r<8;r++)for(let x=0;x<8;x++)if((r+x)%2===1)b[r][x]='r';return {board:b,turn:'r',redKings:0,blackKings:0}}
 function checkerSide(){return activeRoom?.players?.findIndex(p=>p.id===profileId)===0?'r':'b'}
 function checkerMoves(state,r,c,onlyCaptures=false){
@@ -167,7 +197,7 @@ function renderLiveRoom(r){
  const who=r.players?.[r.turn_index]?.id;
  document.getElementById('liveTurn').textContent=r.status==='playing'?(who===profileId?'Sizning navbatingiz':'Raqib navbati'):'Xona to‘lishi kutilmoqda';
  const log=document.getElementById('liveMoves');log.innerHTML='';
- renderChess();renderCheckers();\n (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
+ renderChess();renderCheckers();renderLudo();\n (r.move_log||[]).slice(-12).forEach((m,i)=>{const p=document.createElement('p');p.className='muted';p.textContent=(m.player_id===profileId?'Siz':'Raqib')+': '+JSON.stringify(m.move);log.append(p)});
 }
 async function createRoom(){
  const x=await supabaseClient.from('game_rooms').insert({game:selectedGame,host_name:profileName,host_player_id:profileId,max_players:roomSizes[selectedGame],players:[{id:profileId,name:profileName}],game_state:{},move_log:[],turn_index:0}).select('*').single();
